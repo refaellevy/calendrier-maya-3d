@@ -10,7 +10,7 @@ Un calendrier maya interactif, avec trois roues imbriquées en 3D : les 20 signe
 - **Signes** : les signes, les nombres et les dessins anciens.
 - **Savoir** : la pyramide de Kukulkán, comment lire les roues, et les sources.
 
-La date de naissance et le carnet restent dans le navigateur.
+La date de naissance et le carnet restent dans le navigateur. Les avis envoyés depuis l'accueil sont anonymes et vont dans une base Supabase, où la page peut seulement ajouter, jamais lire.
 
 ## Lancer la page
 

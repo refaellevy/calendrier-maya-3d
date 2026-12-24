@@ -164,6 +164,7 @@ html{scroll-padding-top:60px}[tabindex="-1"]:focus{outline:0}
 @media(min-width:621px){#cPlus{display:none}}
 @media(max-height:500px){#cSel{position:static}}.pg .band{scroll-margin-top:260px}
 .tabl{display:grid;place-items:center;overflow:hidden;box-sizing:border-box}.tabl p{padding:20px;margin:0;color:#1b0838}.tabl button{background:#1b0838;color:#fff3d6}#jDetail .dessinJ{max-width:420px;margin:22px 0 0}.jour .tabl img{-webkit-touch-callout:default}@media(min-width:900px){#jDetail .dessinJ{float:left;width:400px;margin:22px 56px 28px 0}#jDetail .trois{grid-template-columns:minmax(0,1fr);gap:22px;margin-top:22px}#jDetail .trois .fig{height:96px}#jDetail .trois~*{clear:both}}
+.avis{margin:28px 0 0;padding:clamp(18px,3vw,28px);border:2px solid #1b083840;border-radius:24px}.avis h2{margin-top:0}.avis p{max-width:62ch;margin:0}.avis label{display:block;font-weight:600}.avis .choix button{background:#fff8e6}.avis .choix button[aria-pressed=true]{background:#1b0838;color:#fff3d6}.avis textarea{display:block;width:100%;max-width:620px;box-sizing:border-box;margin:8px 0 14px;padding:12px;font:inherit;color:#1b0838;background:#fff8e6;border:2px solid #1b0838;border-radius:12px;resize:vertical}#avisB{background:#1b0838;color:#fff3d6}#avisB:hover{background:#3a1a6b}#avisS{margin-top:10px;min-height:1.5em}
 </style>
 </head>
 <body>
@@ -199,6 +200,7 @@ html{scroll-padding-top:60px}[tabindex="-1"]:focus{outline:0}
 </div>
 <section class="band jour" id="jour" data-p="haut" tabindex="-1" aria-label="Lecture du jour"><div id="jGuide"></div>
 <div class="vous" id="vous" tabindex="-1"><div class="haut"><div><h2>Et pour vous ?</h2><p>Avec votre date de naissance, la page compare votre signe à celui du jour. Elle reste dans votre navigateur.</p></div><label for="ne">Votre date de naissance<input id="ne" type="date" min="0001-01-01" aria-describedby="neE"></label></div><p id="neE" class="err" role="alert"></p><div id="jVous"></div></div>
+<div class="avis" id="avis"><h2>Votre avis</h2><p>Touchez une réponse, ajoutez un mot si vous voulez, puis envoyez. C’est anonyme&nbsp;: n’écrivez ni nom ni coordonnées.</p><div class="choix" role="group" aria-label="Votre avis en un mot"><button data-avis="J’aime" aria-pressed="false">J’aime</button><button data-avis="Je ne comprends pas tout" aria-pressed="false">Je ne comprends pas tout</button><button data-avis="Il manque quelque chose" aria-pressed="false">Il manque quelque chose</button></div><label for="avisT">Un mot de plus (facultatif)</label><textarea id="avisT" rows="2" maxlength="600"></textarea><button id="avisB">Envoyer mon avis</button><p id="avisS" role="status"></p></div>
 </section>
 <section class="band jour" id="detail" data-p="detail" tabindex="-1" aria-label="Le jour en détail" hidden><div id="jDetail"></div><h2>Le jour en chiffres</h2><dl id="facts"></dl></section>
 <section class="band jour" id="cycle" data-p="cycle" tabindex="-1" aria-label="Le cycle de 260 jours" hidden><div id="cVague"></div><div id="cTete"></div><div><div id="cCadre"><div id="cGrille" role="group" aria-label="Les 260 jours du cycle. Flèches du clavier pour se déplacer."></div></div><div id="cSel"></div></div><div id="cLeg"></div></section>
@@ -776,6 +778,19 @@ const etape=k=>{const pre=E.step;clearInterval(E.timer);Object.assign(E,NUL);if(
  if(pre<0)document.querySelector('.stage').scrollIntoView({behavior:calm?'auto':'smooth',block:innerWidth<=620?'start':'nearest'});
  const bat=()=>{E.timer=e.tour?setInterval(()=>go(shift(1)),e.tour):setInterval(()=>{E.dir=(E.dir+1)%4;dirty=true},1500)};if(!calm&&(e.tour||e.dir)){bat();const b=$('pause');b.onclick=()=>{const m=b.textContent==='Pause';clearInterval(E.timer);if(!m)bat();b.textContent=m?'Reprendre':'Pause'}}};
 $('visite').onclick=()=>etape(E.step<0?0:99);
+// Avis : seuls la réponse et le mot partent vers la base (ajout seul, clé publique). Si elle ne répond pas, on passe par une messagerie
+const AVIS='https://nobctcztymxktjcfgibc.supabase.co/rest/v1/avis',AVIS_CLE='sb_publishable_qE1qWntBIDmcv1XPgnDAwg_vJGKpdCA';
+let avisC='';$('avis').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const dit=s=>$('avisS').textContent=s;
+ if(b.dataset.avis){avisC=avisC===b.dataset.avis?'':b.dataset.avis;$('avis').querySelectorAll('[data-avis]').forEach(q=>q.setAttribute('aria-pressed',q.dataset.avis===avisC));return dit('')}
+ const mot=$('avisT').value.trim();if(!avisC&&!mot)return dit('Touchez une réponse ou écrivez un mot d’abord.');
+ b.disabled=true;dit('Envoi…');let ok=false;const c=new AbortController(),h=setTimeout(()=>c.abort(),8000);
+ try{ok=(await fetch(AVIS,{method:'POST',signal:c.signal,headers:{apikey:AVIS_CLE,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({reponse:avisC||null,mot:mot||null})})).ok}catch{}
+ clearTimeout(h);b.disabled=false;
+ if(ok){avisC='';$('avisT').value='';$('avis').querySelectorAll('[data-avis]').forEach(q=>q.setAttribute('aria-pressed',false));return dit('Merci, votre avis est bien arrivé.')}
+ dit('L’envoi direct n’a pas marché. Vous pouvez passer par un message.');
+ const texte=`Mon avis sur le calendrier maya : ${[avisC,mot].filter(Boolean).join('. ')}\nhttps://refaellevy.github.io/calendrier-maya-3d/`;
+ if(navigator.share)try{await navigator.share({text:texte});return dit('Merci !')}catch(x){if(x.name==='AbortError')return}
+ try{await navigator.clipboard.writeText(texte);dit('Avis copié : collez-le dans un message.')}catch{$('avisT').value=texte;$('avisT').focus();$('avisT').select();dit('Copiez ce texte, puis collez-le dans un message.')}});
 $('today').onclick=()=>{stop();go(today())};
 $('play').onclick=()=>{if(playing)return stop();muet(true);$('playT').textContent='Arrêter';$('play').classList.add('on');go(day+1);playing=setInterval(()=>go(day+1),1100)};
 $('snd').onclick=()=>{sound=!sound;$('snd').setAttribute('aria-pressed',sound);if(sound){ac=ac||new(window.AudioContext||window.webkitAudioContext);ac.resume().then(beep)}};
