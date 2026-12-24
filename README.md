@@ -1,5 +1,9 @@
 # Calendrier maya 3D
 
+**[Français](https://refaellevy.github.io/calendrier-maya-3d/) · [English](https://refaellevy.github.io/calendrier-maya-3d/en/) · [Español](https://refaellevy.github.io/calendrier-maya-3d/es/)**
+
+*An interactive 3D Maya calendar: three nested stone wheels, 20 signs, 20 avatars and 13 tones, in both the traditional Maya count and Dreamspell.*
+
 Un calendrier maya interactif, avec trois roues imbriquées en 3D : les 20 signes, leurs 20 avatars et les 13 tonalités. Il donne la lecture de chaque jour dans deux systèmes : le compte maya traditionnel et le Dreamspell.
 
 ## Ce qu'on y trouve
@@ -22,9 +26,18 @@ python3 -m http.server 8765
 
 Puis ouvrir <http://localhost:8765>. Une connexion Internet est nécessaire pour three.js et les polices.
 
+Après une modification de `index.html`, refaire les versions anglaise et espagnole (Node 22) :
+
+```bash
+node --expose-internals langues/construire.js
+```
+
+Le script s’arrête si une phrase n’est pas traduite.
+
 ## Fichiers
 
 - `index.html` : toute l'application (textes, styles, dessins et calculs).
+- `langues/` : traductions (`en.json`, `es.json`) et script de construction. `index.html` est la source ; `en/` et `es/` sont générés, ne pas les modifier à la main.
 - `photos/` : photos de Chichén Itzá, en deux tailles.
 - `photos/anciens/` : figures anciennes relevées par Tozzer et Allen.
 

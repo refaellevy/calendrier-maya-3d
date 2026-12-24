@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Calendrier maya 3D</title>
+<meta name="description" content="Trois roues de pierre en 3D pour lire chaque jour du calendrier maya : 20 signes, 20 avatars, 13 tonalités, en compte maya traditionnel et en Dreamspell.">
+<link rel="alternate" hreflang="fr" href="https://refaellevy.github.io/calendrier-maya-3d/"><link rel="alternate" hreflang="en" href="https://refaellevy.github.io/calendrier-maya-3d/en/"><link rel="alternate" hreflang="es" href="https://refaellevy.github.io/calendrier-maya-3d/es/">
 <meta name="claude:search" content="Calendrier maya interactif en 3D : trois roues de pierre (13 tonalités, 20 signes, 20 avatars). On choisit un jour pour lire son sens, recevoir un conseil pour le travail, les relations, soi ou une décision, le comparer à sa date de naissance et tenir un carnet du soir. Tzolk’in, Haab, kin maya et Dreamspell, pyramide de Kukulkán, style temple maya et couleurs psychédéliques.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Spicy+Rice&display=swap">
 <style>
@@ -165,12 +167,14 @@ html{scroll-padding-top:60px}[tabindex="-1"]:focus{outline:0}
 @media(max-height:500px){#cSel{position:static}}.pg .band{scroll-margin-top:260px}
 .tabl{display:grid;place-items:center;overflow:hidden;box-sizing:border-box}.tabl p{padding:20px;margin:0;color:#1b0838}.tabl button{background:#1b0838;color:#fff3d6}#jDetail .dessinJ{max-width:420px;margin:22px 0 0}.jour .tabl img{-webkit-touch-callout:default}@media(min-width:900px){#jDetail .dessinJ{float:left;width:400px;margin:22px 56px 28px 0}#jDetail .trois{grid-template-columns:minmax(0,1fr);gap:22px;margin-top:22px}#jDetail .trois .fig{height:96px}#jDetail .trois~*{clear:both}}
 .avis{margin:28px 0 0;padding:clamp(18px,3vw,28px);border:2px solid #1b083840;border-radius:24px}.avis h2{margin-top:0}.avis p{max-width:62ch;margin:0}.avis label{display:block;font-weight:600}.avis .choix button{background:#fff8e6}.avis .choix button[aria-pressed=true]{background:#1b0838;color:#fff3d6}.avis textarea{display:block;width:100%;max-width:620px;box-sizing:border-box;margin:8px 0 14px;padding:12px;font:inherit;color:#1b0838;background:#fff8e6;border:2px solid #1b0838;border-radius:12px;resize:vertical}#avisB{background:#1b0838;color:#fff3d6}#avisB:hover{background:#3a1a6b}#avisS{margin-top:10px;min-height:1.5em}
+#langues{display:flex;justify-content:flex-end;gap:2px;padding:2px 12px;background:#071f1c}#langues a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;color:#fff3d6;font-size:14px;text-decoration:none}#langues a:hover{text-decoration:underline}#langues a[aria-current]{color:#ffc845;font-weight:700}@media(min-width:960px){#barreD span{display:none}#langues{position:fixed;top:4px;left:292px;z-index:21;padding:0;background:none}}@media(max-width:959px){.pg #langues{display:none}}@media(min-width:960px) and (max-width:1199px){#langues{left:282px}}@media(min-width:960px){#barre .bj{max-width:264px}#barre .bj a{overflow:hidden}#barreJ,#barreD{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}@media(min-width:960px) and (max-width:1199px){#langues a{font-size:0;padding:0 7px}#langues a::before{content:attr(hreflang);font-size:14px;text-transform:uppercase}}@media(min-width:1200px){#barre .bj{max-width:300px}#langues{left:calc(max(16px,50vw - 620px) + 308px)}}
 </style>
 </head>
 <body>
 <a class="saut" href="#jour" data-va>Aller à la lecture du jour</a>
 <nav id="barre" class="loin" aria-label="Navigation"><div class="bj"><button data-d="-1" aria-label="Jour précédent">‹</button><a href="#haut" data-va title="Revenir à la console"><b id="barreJ"></b><small id="barreD"></small></a><button data-d="1" aria-label="Jour suivant">›</button></div></nav>
 <nav id="onglets" aria-label="Pages"><a href="#haut" data-va data-g="accueil"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/></svg><span>Accueil</span></a><a href="#detail" data-va data-g="jour"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg><span>Le jour</span></a><a href="#affinites" data-va data-g="lien"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8.500" cy="12" r="6"/><circle cx="15.500" cy="12" r="6"/></svg><span>Affinités</span></a><a href="#signes" data-va data-g="signes"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="3.500" width="17" height="17" rx="5"/><circle cx="9" cy="10" r="1.600"/><circle cx="15" cy="10" r="1.600"/><path d="M8 15.500h8"/></svg><span>Signes</span></a><a href="#temple" data-va data-g="savoir"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.500 20.500h19M5 20.500v-5h3v-5h2.500v-5h3v5H16v5h3v5"/></svg><span>Savoir</span></a></nav>
+<nav id="langues" aria-label="Langue"><a href="https://refaellevy.github.io/calendrier-maya-3d/" lang="fr" hreflang="fr" aria-current="true">Français</a><a href="https://refaellevy.github.io/calendrier-maya-3d/en/" lang="en" hreflang="en">English</a><a href="https://refaellevy.github.io/calendrier-maya-3d/es/" lang="es" hreflang="es">Español</a></nav>
 <main>
 <nav id="sous" aria-label="Dans cette page" hidden></nav>
 <div class="app" id="haut" tabindex="-1">
@@ -780,6 +784,8 @@ const etape=k=>{const pre=E.step;clearInterval(E.timer);Object.assign(E,NUL);if(
 $('visite').onclick=()=>etape(E.step<0?0:99);
 // Avis : seuls la réponse et le mot partent vers la base (ajout seul, clé publique). Si elle ne répond pas, on passe par une messagerie
 const AVIS='https://nobctcztymxktjcfgibc.supabase.co/rest/v1/avis',AVIS_CLE='sb_publishable_qE1qWntBIDmcv1XPgnDAwg_vJGKpdCA';
+// Changer de langue sans quitter la page en cours
+$('langues').addEventListener('click',e=>{const a=e.target.closest('a');if(a)a.hash=location.hash});
 let avisC='';$('avis').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const dit=s=>$('avisS').textContent=s;
  if(b.dataset.avis){avisC=avisC===b.dataset.avis?'':b.dataset.avis;$('avis').querySelectorAll('[data-avis]').forEach(q=>q.setAttribute('aria-pressed',q.dataset.avis===avisC));return dit('')}
  const mot=$('avisT').value.trim();if(!avisC&&!mot)return dit('Touchez une réponse ou écrivez un mot d’abord.');
@@ -788,7 +794,7 @@ let avisC='';$('avis').addEventListener('click',async e=>{const b=e.target.close
  clearTimeout(h);b.disabled=false;
  if(ok){avisC='';$('avisT').value='';$('avis').querySelectorAll('[data-avis]').forEach(q=>q.setAttribute('aria-pressed',false));return dit('Merci, votre avis est bien arrivé.')}
  dit('L’envoi direct n’a pas marché. Vous pouvez passer par un message.');
- const texte=`Mon avis sur le calendrier maya : ${[avisC,mot].filter(Boolean).join('. ')}\nhttps://refaellevy.github.io/calendrier-maya-3d/`;
+ const texte=`Mon avis sur le calendrier maya : ${[avisC&&$('avis').querySelector('[data-avis][aria-pressed=true]').textContent,mot].filter(Boolean).join('. ')}\nhttps://refaellevy.github.io/calendrier-maya-3d/`;
  if(navigator.share)try{await navigator.share({text:texte});return dit('Merci !')}catch(x){if(x.name==='AbortError')return}
  try{await navigator.clipboard.writeText(texte);dit('Avis copié : collez-le dans un message.')}catch{$('avisT').value=texte;$('avisT').focus();$('avisT').select();dit('Copiez ce texte, puis collez-le dans un message.')}});
 $('today').onclick=()=>{stop();go(today())};
@@ -809,7 +815,7 @@ document.addEventListener('keydown',e=>{if(e.key!=='Escape'||document.querySelec
 // Pages : une seule à la fois. L'accueil réunit la roue, le jour et la lecture personnelle
 const PAGES={accueil:[['haut','Accueil']],jour:[['detail','Ce jour'],['cycle','260 jours'],['treize','À venir'],['carnet','Carnet']],lien:[['affinites','Signe par signe'],['deux','À deux']],signes:[['signes','Signes'],['tons','Nombres'],['dessins','Dessins anciens']],savoir:[['temple','Le temple'],['roues','Lire les roues'],['sources','Sources']]};
 let page='haut';const page_=h=>h==='jour'||h==='vous'?'haut':h,aller=(h,doux)=>{const p=page_(h),G=Object.keys(PAGES).find(k=>PAGES[k].some(f=>f[0]===p));if(!G)return aller('haut');const meme=p===page;page=p;if(p!=='haut'){if(E.step>=0)etape(99);if(playing)stop()}
- $('haut').hidden=p!=='haut';document.querySelectorAll('[data-p]').forEach(e=>e.hidden=e.dataset.p!==p);document.body.classList.toggle('pg',p!=='haut');
+ $('haut').hidden=p!=='haut';document.querySelectorAll('[data-p]').forEach(e=>e.hidden=e.dataset.p!==p);document.body.classList.toggle('pg',p!=='haut');if(p!=='haut')$('barre').classList.remove('loin');
  document.querySelectorAll('#onglets a').forEach(a=>a.dataset.g===G?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
  const s=$('sous'),L=PAGES[G];s.hidden=L.length<2;s.innerHTML=L.length<2?'':L.map(([k,n])=>`<a href="#${k}" data-va${k===p?' aria-current="page"':''}>${n}</a>`).join('');
  if(p==='cycle')grille();const c=$(h);if(!c)return;c.focus({preventScroll:true});if(h===p)scrollTo({top:0,behavior:doux&&meme&&!calm?'smooth':'instant'});else c.scrollIntoView({behavior:doux&&meme&&!calm?'smooth':'instant'})};
